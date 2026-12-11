@@ -56,7 +56,7 @@ export default function Home() {
           ["🧪", "Live coding labs", "Interview scenarios on a shop, an HR portal and a fashion store, plus real-site framework labs on saucedemo.com, OrangeHRM and AutomationExercise that run on GitHub Actions from a repo in your name.", "/labs", "Try a free lab →"],
         ].map(([icon, title, text, href, cta]) => (
           <div key={title} className="card p-5">
-            <div className="text-2xl">{icon}</div>
+            <div className="ico text-2xl" aria-hidden="true">{icon}</div>
             <h3 className="mt-2 font-semibold">{title}</h3>
             <p className="mt-1 text-sm muted">{text}</p>
             {href && <Link href={href} className="mt-2 inline-block text-sm font-semibold accent hover:underline">{cta}</Link>}

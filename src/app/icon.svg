@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 1200 1200"><rect width="1200" height="1200" rx="270" fill="#000000"/><g transform="translate(80 300)">
+<defs>
+<linearGradient id="fq" gradientUnits="userSpaceOnUse" x1="70" y1="110" x2="560" y2="470"><stop offset="0" stop-color="#9be8c2"/><stop offset="0.42" stop-color="#35c592"/><stop offset="0.78" stop-color="#1d8565"/><stop offset="1" stop-color="#136a52"/></linearGradient>
+<linearGradient id="ff" gradientUnits="userSpaceOnUse" x1="40" y1="330" x2="300" y2="150"><stop offset="0" stop-color="#44ca99"/><stop offset="0.6" stop-color="#2da57b"/><stop offset="1" stop-color="#28966f"/></linearGradient>
+<linearGradient id="fl" gradientUnits="userSpaceOnUse" x1="450" y1="420" x2="760" y2="60"><stop offset="0" stop-color="#31ba8a"/><stop offset="0.45" stop-color="#59a1b9"/><stop offset="0.8" stop-color="#7980dd"/><stop offset="1" stop-color="#9880f2"/></linearGradient>
+<linearGradient id="fr" gradientUnits="userSpaceOnUse" x1="760" y1="120" x2="980" y2="560"><stop offset="0" stop-color="#3f2793"/><stop offset="0.5" stop-color="#5137ad"/><stop offset="0.72" stop-color="#7157d3"/><stop offset="1" stop-color="#8167e6"/></linearGradient>
+<linearGradient id="fs" gradientUnits="userSpaceOnUse" x1="215" y1="430" x2="950" y2="400"><stop offset="0" stop-color="#91e5bd"/><stop offset="0.3" stop-color="#6dd8ac"/><stop offset="0.47" stop-color="#5b9ebc"/><stop offset="0.6" stop-color="#9880f2"/><stop offset="0.74" stop-color="#8a6ff0"/><stop offset="0.9" stop-color="#5f45be"/><stop offset="1" stop-color="#43299c"/></linearGradient>
+<linearGradient id="ft" gradientUnits="userSpaceOnUse" x1="380" y1="560" x2="600" y2="440"><stop offset="0" stop-color="#136a52"/><stop offset="1" stop-color="#2b4a77"/></linearGradient>
+</defs>
+<path fill-rule="evenodd" d="M297 33a272 272 0 1 0 0 544a272 272 0 1 0 0-544ZM297 152a148 148 0 1 1 0 296a148 148 0 1 1 0-296Z" fill="url(#fq)"/>
+<path d="M26 328C40 240 150 150 297 150C210 158 150 220 149 300C149 330 156 356 168 378C120 380 60 368 26 328Z" fill="url(#ff)" opacity=".92"/>
+<path d="M360 566C450 590 520 566 548 520C570 484 590 452 606 428L556 420C500 500 440 540 360 566Z" fill="url(#ft)"/>
+<path d="M700 216C726 128 802 122 844 196L1012 552C1016 560 1012 564 1004 564L892 566C866 566 852 552 842 532L700 240Z" fill="url(#fr)"/>
+<path d="M438 424L628 96C650 54 680 38 708 38C742 38 768 56 786 92L884 288C856 214 812 152 764 150C738 150 718 176 704 208L578 444Z" fill="url(#fl)"/>
+<path d="M286 350C340 380 410 398 470 388C500 382 530 374 560 362C640 330 720 322 800 336C870 350 920 384 950 432C920 430 860 436 800 440C792 434 786 432 776 432L604 432C576 476 552 516 528 540C500 562 458 562 424 550C366 514 312 440 286 350Z" fill="url(#fs)"/>
+</g></svg>

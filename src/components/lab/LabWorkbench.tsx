@@ -826,9 +826,9 @@ export function LabWorkbench({ id, solution, github }: { id: string; solution: S
           <section className="overflow-hidden rounded-xl border" style={{ borderColor: "var(--border)" }}>
             <div className="flex items-center gap-2 border-b px-3 py-2" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
               <span className="flex gap-1" aria-hidden>
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#f09a93]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--a2l)]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--a1)]" />
               </span>
               <span className="min-w-0 flex-1 truncate rounded-md px-2 py-0.5 font-mono text-xs muted" style={{ background: "var(--surface-2)" }} title={url}>
                 {url.replace(/\?nav=\d+/, "")}
