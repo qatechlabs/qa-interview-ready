@@ -16,9 +16,11 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b backdrop-blur" style={{ borderColor: "var(--border)", background: "color-mix(in srgb, var(--bg) 85%, transparent)" }}>
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2 font-bold">
-          <span className="grid h-8 w-8 place-items-center rounded-lg text-sm" style={{ background: "var(--accent)", color: "var(--accent-fg)" }}>QA</span>
-          <span className="hidden sm:inline">{SITE.name}</span>
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={`QA Tech Labs, ${SITE.name}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/qa-mark.svg" alt="QA" width={45} height={26} className="h-[26px] w-auto" />
+          <span className="-ml-1 text-[22px] leading-none tracking-tight"><b className="font-bold">Tech</b><span className="font-light">Labs</span></span>
+          <span className="hidden border-l pl-2 text-sm muted sm:inline" style={{ borderColor: "var(--border)" }}>Interview Ready</span>
         </Link>
         <nav className="ml-auto hidden items-center gap-1 text-sm sm:flex">
           {nav.map((n) => (

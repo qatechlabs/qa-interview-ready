@@ -3,55 +3,40 @@
 @tailwind utilities;
 
 :root {
-  /* Palette shared with karthik.qatechlabs.com: midnight navy, burgundy depth, rose-gold accents, warm paper neutrals. */
-  --navy-950: #080f1d;
-  --navy-900: #0c1629;
-  --navy-850: #101c33;
-  --navy-800: #15233e;
-  --navy-700: #1e2f50;
-  --navy-600: #2b3f66;
-  --burgundy-800: #5a1a2b;
-  --burgundy-700: #74223a;
-  --burgundy-600: #8e2c47;
-  --rose-300: #e8c6b3;
-  --rose-400: #dbad96;
-  --rose-500: #c9967e;
-  --paper-50: #f8f4ef;
-  --paper-100: #efe9e2;
-  --mist-300: #b9c0ce;
-  --mist-400: #939db1;
+  /* Same look as www.qatechlabs.com: pure black, soft green and violet from the logo, ink text. */
+  --a1: #3cc596;
+  --a2: #8f76f2;
+  --a1l: #a6ecc9;
+  --a2l: #bcaef8;
 
-  --bg: var(--navy-950);
-  --surface: var(--navy-900);
-  --surface-2: var(--navy-850);
-  --border: var(--navy-700);
-  --text: var(--paper-100);
-  --muted: var(--mist-300);
-  --accent: var(--rose-400);
-  --accent-fg: var(--navy-950);
-  --accent-soft: color-mix(in oklab, var(--rose-500) 18%, var(--navy-900));
+  --bg: #000;
+  --surface: #0a0a0b;
+  --surface-2: #131314;
+  --border: #242426;
+  --text: #eceee9;
+  --muted: #a9aba6;
+  --accent: var(--a1l);
+  --accent-fg: #04140e;
+  --accent-soft: color-mix(in oklab, var(--a1) 16%, #000);
   --good: #7fd3a4;
-  --warn: #e9c46a;
+  --warn: var(--a2l);
   --bad: #f09a93;
   color-scheme: dark;
 }
 
 body {
   color: var(--text);
-  /* deep navy with a faint burgundy bloom, as on the portfolio */
-  background:
-    radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--burgundy-800) 45%, transparent), transparent 70%),
-    radial-gradient(50rem 30rem at -10% 10%, color-mix(in oklab, var(--navy-700) 55%, transparent), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
 }
+h1, h2, h3 { font-family: var(--font-display), var(--font-geist-sans), system-ui, sans-serif; letter-spacing: -0.02em; }
+.ico { filter: grayscale(1) brightness(1.5); }
 
 ::selection {
-  background: color-mix(in oklab, var(--rose-500) 40%, transparent);
-  color: var(--paper-50);
+  background: color-mix(in oklab, var(--a2) 45%, transparent);
+  color: var(--text);
 }
 :focus-visible {
-  outline: 2px solid var(--rose-400);
+  outline: 2px solid var(--a1);
   outline-offset: 2px;
 }
 
@@ -63,20 +48,7 @@ body {
   border-radius: 0.875rem;
 }
 
-/* Pointer-following light, as on the portfolio. PointerEffects.tsx sets --spot-x / --spot-y. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    42rem circle at var(--spot-x, 70%) var(--spot-y, 20%),
-    color-mix(in oklab, var(--rose-500) 11%, transparent),
-    transparent 55%
-  );
-  transition: background 0.2s linear;
-}
+/* Local light inside the card under the pointer. PointerEffects.tsx sets --spot-x / --spot-y. */
 .card::before {
   content: "";
   position: absolute;
@@ -88,7 +60,7 @@ body::before {
   transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   background: radial-gradient(
     26rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in oklab, var(--rose-500) 14%, transparent),
+    color-mix(in oklab, var(--a1) 12%, transparent),
     transparent 60%
   );
 }
@@ -100,10 +72,10 @@ body::before {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
   will-change: transform;
 }
-.card-tilt.is-lit { box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--rose-500) 35%, transparent); }
+.card-tilt.is-lit { box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--a2) 30%, transparent); }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before, .card::before { transition: none; }
+  .card::before { transition: none; }
   .card-tilt { transform: none; transition: none; }
 }
 
@@ -111,7 +83,7 @@ body::before {
   @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:opacity-50;
 }
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(100deg, var(--a1), var(--a2));
   color: var(--accent-fg);
   /* magnetic: pulls slightly toward the pointer */
   transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));

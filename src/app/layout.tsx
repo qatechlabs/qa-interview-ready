@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PointerEffects } from "@/components/PointerEffects";
 
 const sans = localFont({ src: "./fonts/GeistVF.woff", variable: "--font-geist-sans", weight: "100 900" });
+const display = localFont({ src: "./fonts/BricolageGrotesque.woff2", variable: "--font-display", weight: "200 800" });
 const mono = localFont({ src: "./fonts/GeistMonoVF.woff", variable: "--font-geist-mono", weight: "100 900" });
 
 export const metadata: Metadata = {
@@ -18,14 +19,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080f1d",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${sans.variable} ${mono.variable} font-sans antialiased`}>
+      <body className={`${sans.variable} ${mono.variable} ${display.variable} font-sans antialiased`}>
         <PointerEffects />
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 sm:px-6">{children}</main>
