@@ -123,3 +123,102 @@ h1, h2, h3 { font-family: var(--font-display), var(--font-geist-sans), system-ui
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
+
+/* ───────── Motion shared with www.qatechlabs.com (driven by SiteMotion.tsx) ───────── */
+@property --ft-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(.5em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Header: dust stream behind the links, slides away while reading down. */
+.hdr { background: color-mix(in srgb, #000 78%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: transform .45s cubic-bezier(.2, .8, .2, 1), border-color .3s; }
+.hdr.away { transform: translateY(-100%); }
+.hdr-pt { position: absolute; left: 0; top: 0; width: 100%; height: 52px; pointer-events: none; }
+.hdr-tab { position: relative; color: var(--muted); transition: color .3s; }
+.hdr-tab:hover, .hdr-tab:focus-visible, .hdr-tab[data-active] { color: var(--text); }
+/* Where the dust does not run (touch, reduced motion) the current page still shows a plain line. */
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .hdr-tab[data-active]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--a1), var(--a2)); }
+}
+
+/* Dust pointer. The normal pointer stays inside dialogs and the payment window. */
+.cur { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; opacity: 0; will-change: transform; }
+#cur-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 9999px; background: var(--a1l); transition: scale .2s; }
+#cur-dot.down { scale: 1.8; }
+#cur-dust { width: 100vw; height: 100vh; }
+html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role=button], html.has-cursor select, html.has-cursor label, html.has-cursor summary { cursor: none !important; }
+html.has-cursor .cur { opacity: 1; }
+html.has-cursor:has(dialog[open]) .cur, html.has-cursor:has(.razorpay-container) .cur { opacity: 0; }
+html.has-cursor:has(dialog[open]), html.has-cursor:has(dialog[open]) * { cursor: auto !important; }
+
+/* Opening headline: words rise in one after another. */
+.rise span { display: inline-block; white-space: pre; animation: rise-in .8s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i) * 80ms + 80ms); }
+.rise span:last-child { background: linear-gradient(100deg, var(--a1l), var(--a2l)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rise-chip { animation: rise-in .7s cubic-bezier(.16, 1, .3, 1) both; }
+main > div > div:first-child > h1:not(.rise), main > div > h1:not(.rise), main > h1:not(.rise) { animation: rise-in .8s cubic-bezier(.16, 1, .3, 1) both; }
+
+/* Scroll reveals: headings wipe up, cards rise out of a soft blur. */
+main h2.reveal { clip-path: inset(0 0 100% 0); translate: 0 .35em; transition: clip-path 1s cubic-bezier(.16, 1, .3, 1), translate 1s cubic-bezier(.16, 1, .3, 1); }
+main h2.reveal.in { clip-path: inset(-10% -5% -20% -5%); translate: 0; }
+main .card.reveal { opacity: 0; translate: 0 40px; scale: .97; filter: blur(8px); transition: opacity .9s cubic-bezier(.16, 1, .3, 1), translate .9s cubic-bezier(.16, 1, .3, 1), scale .9s cubic-bezier(.16, 1, .3, 1), filter .9s, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s; }
+main .card.reveal.in { opacity: 1; translate: 0; scale: 1; filter: none; }
+.grid > .card.reveal:nth-child(3n + 2) { transition-delay: .08s, .08s, .08s, .08s, 0s, 0s; }
+.grid > .card.reveal:nth-child(3n) { transition-delay: .16s, .16s, .16s, .16s, 0s, 0s; }
+/* Icons draw themselves when their card arrives. */
+.draw > * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.16, 1, .3, 1) .25s; }
+.card.in .draw > *, .card:not(.reveal) .draw > * { stroke-dashoffset: 0; }
+/* Topic chips pop in one by one. */
+@keyframes chip-in { from { opacity: 0; transform: translateY(10px) scale(.9); } to { opacity: 1; transform: none; } }
+.stagger > * { animation: chip-in .5s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i) * 28ms); animation-timeline: view(); animation-range: entry 0% entry 100%; }
+@supports not (animation-timeline: view()) { .stagger > * { animation: none; } }
+
+/* Opening demo: a question typed, its 60-second answer spoken against the clock. */
+.ivd { min-height: 21rem; }
+.ivd-q { min-height: 3.5rem; }
+.ivd-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--a1l); animation: ivd-blink 1s steps(2) infinite; }
+@keyframes ivd-blink { 50% { opacity: 0; } }
+.ivd-bar { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.ivd-bar b { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--a1), var(--a2)); transition: width .3s linear; }
+.ivd-a span { color: color-mix(in srgb, var(--text) 16%, transparent); transition: color .5s; }
+.ivd-a span.is-in { color: var(--text); }
+.ivd-dot { width: 22px; height: 22px; display: grid; place-items: center; }
+.ivd-dot::before { content: ""; width: 8px; height: 8px; border-radius: 8px; background: var(--border); transition: width .4s cubic-bezier(.16, 1, .3, 1), background .3s; }
+.ivd-dot.is-on::before { width: 20px; background: linear-gradient(90deg, var(--a1), var(--a2)); }
+
+/* Footer: closing invitation in a panel with a travelling light, links beside it. */
+.ft3 { position: relative; margin-top: clamp(24px, 5vw, 70px); padding: clamp(28px, 4vw, 52px) 0 20px; border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent); background: #000; }
+.ft3-main { display: grid; gap: 28px; align-items: center; padding-bottom: clamp(24px, 3vw, 40px); }
+@media (min-width: 900px) { .ft3-main { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 56px); } }
+.ft3-pan { position: relative; border-radius: 24px; padding: 1px; background: conic-gradient(from var(--ft-a), transparent 0 62%, var(--a1) 78%, var(--a2) 90%, transparent 100%), color-mix(in srgb, var(--text) 14%, transparent); animation: ft3-a 7s linear infinite; }
+.ft3-pan > div { border-radius: 23px; background: #000; padding: clamp(22px, 3vw, 34px); }
+@keyframes ft3-a { to { --ft-a: 360deg; } }
+.ft3-bt { display: flex; flex-wrap: wrap; gap: 10px; }
+.ft3-bt a { white-space: nowrap; flex: 1 1 auto; }
+.ft3-t { font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; max-width: 11ch; }
+.ft3-t span { display: inline-block; white-space: pre; opacity: 0; transform: translateY(.5em); filter: blur(6px); transition: opacity .7s, transform .7s cubic-bezier(.16, 1, .3, 1), filter .7s; transition-delay: calc(var(--i) * 90ms); }
+.ft3.in .ft3-t span { opacity: 1; transform: none; filter: none; }
+.ft3-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+@media (min-width: 640px) { .ft3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ft3-grid nav { opacity: 0; transform: translateY(14px); transition: opacity .7s, transform .7s cubic-bezier(.16, 1, .3, 1); }
+.ft3-grid > :nth-child(2) { transition-delay: .08s; } .ft3-grid > :nth-child(3) { transition-delay: .16s; }
+.ft3.in .ft3-grid nav { opacity: 1; transform: none; }
+.ft3-grid h3 { font-size: 13px; font-family: var(--font-geist-sans), system-ui, sans-serif; letter-spacing: 0; font-weight: 500; color: color-mix(in srgb, var(--muted) 75%, transparent); margin-bottom: 12px; }
+.ft3-grid ul { display: grid; gap: 9px; font-size: 14.5px; }
+.ft3-grid a, .ft3-legal a { display: inline-block; color: var(--muted); background: linear-gradient(90deg, var(--a1), var(--a2)) 0 100% / 0 1.5px no-repeat; padding-bottom: 2px; transition: background-size .45s cubic-bezier(.16, 1, .3, 1), color .3s, transform .45s cubic-bezier(.16, 1, .3, 1); }
+.ft3-grid a:hover, .ft3-legal a:hover { background-size: 100% 1.5px; color: var(--text); }
+.ft3-grid li a:hover { transform: translateX(6px); }
+.ft3-end { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; font-size: 12.5px; color: color-mix(in srgb, var(--muted) 75%, transparent); border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+.ft3-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (min-width: 900px) { .ft3-end { flex-direction: row; align-items: center; } .ft3-legal { margin-left: auto; } }
+.ft3-clock { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-geist-mono), monospace; }
+.ft3-clock i { width: 7px; height: 7px; border-radius: 50%; background: var(--a1); animation: ivd-blink 2s ease-in-out infinite; }
+.ft3-up { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--text); border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); transition: transform .5s cubic-bezier(.16, 1, .3, 1), background .3s, color .3s; }
+.ft3-up:hover { transform: translateY(-5px); background: linear-gradient(135deg, var(--a1), var(--a2)); color: var(--accent-fg); border-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hdr, .hdr.away { transform: none; transition: none; }
+  .rise span, .rise-chip, main h1, .stagger > * { animation: none !important; }
+  main h2.reveal { clip-path: none; translate: 0; }
+  main .card.reveal { opacity: 1; translate: 0; scale: 1; filter: none; }
+  .draw > * { stroke-dashoffset: 0; transition: none; }
+  .ft3-pan, .ft3-clock i, .ivd-caret { animation: none; }
+  .ft3-t span, .ft3-grid nav { opacity: 1; transform: none; filter: none; transition: none; }
+}
