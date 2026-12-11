@@ -14,8 +14,9 @@ export async function SiteHeader() {
     { href: "/progress", label: "Progress" },
   ];
   return (
-    <header className="sticky top-0 z-20 border-b backdrop-blur" style={{ borderColor: "var(--border)", background: "color-mix(in srgb, var(--bg) 85%, transparent)" }}>
-      <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
+    <header className="hdr sticky top-0 z-20">
+      <canvas className="hdr-pt" aria-hidden="true" />
+      <div className="relative mx-auto flex max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={`QA Tech Labs, ${SITE.name}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/qa-mark.svg" alt="QA" width={45} height={26} className="h-[26px] w-auto" />
@@ -24,7 +25,7 @@ export async function SiteHeader() {
         </Link>
         <nav className="ml-auto hidden items-center gap-1 text-sm sm:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="whitespace-nowrap rounded-md px-2.5 py-1.5 hover:bg-[var(--surface-2)]">
+            <Link key={n.href} href={n.href} data-tab className="hdr-tab whitespace-nowrap px-2.5 py-1.5">
               {n.label}
             </Link>
           ))}
@@ -37,9 +38,9 @@ export async function SiteHeader() {
           )}
         </div>
       </div>
-      <nav className="flex justify-around overflow-x-auto border-t px-2 text-sm sm:hidden" style={{ borderColor: "var(--border)" }}>
+      <nav className="relative flex justify-around overflow-x-auto px-2 text-sm sm:hidden">
         {nav.map((n) => (
-          <Link key={n.href} href={n.href} className="whitespace-nowrap px-1.5 py-2 muted">{n.label === "Live labs" ? "Labs" : n.label.replace(" interview", "")}</Link>
+          <Link key={n.href} href={n.href} data-tab className="hdr-tab whitespace-nowrap px-1.5 py-2">{n.label === "Live labs" ? "Labs" : n.label.replace(" interview", "")}</Link>
         ))}
       </nav>
     </header>

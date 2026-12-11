@@ -5,6 +5,7 @@ import { SITE } from "@/lib/config";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PointerEffects } from "@/components/PointerEffects";
+import { SiteMotion } from "@/components/SiteMotion";
 
 const sans = localFont({ src: "./fonts/GeistVF.woff", variable: "--font-geist-sans", weight: "100 900" });
 const display = localFont({ src: "./fonts/BricolageGrotesque.woff2", variable: "--font-display", weight: "200 800" });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${sans.variable} ${mono.variable} ${display.variable} font-sans antialiased`}>
         <PointerEffects />
+        <SiteMotion />
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 sm:px-6">{children}</main>
         <SiteFooter />
